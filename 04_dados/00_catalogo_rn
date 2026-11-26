@@ -1,1 +1,29 @@
+# Catálogo de Regras de Negócio — MesaFácil
+
+**Grupo:** 03 — MesaFácil | **Versão:** 1.1
+
+As três regras abaixo foram extraídas das condições explícitas da narrativa do cenário MesaFácil no edital.
+
+## RN-01 — Cálculo da conta
+**Regra:** A conta de uma mesa corresponde à soma dos valores dos itens pedidos, considerando o preço de cada item multiplicado pela respectiva quantidade.
+
+**Representação no modelo:** atributo derivado `Pedido.valor_total`, calculado pela soma de `ItemPedido.quantidade × ItemPedido.preco_unitario` dos itens de cada pedido. O total da mesa/atendimento é a soma dos totais dos pedidos vinculados ao atendimento.
+
+## RN-02 — Mesa ocupada para receber pedidos
+**Regra:** Uma mesa somente pode receber novos pedidos enquanto estiver com status `OCUPADA`.
+
+**Representação no modelo:** atributo `Mesa.status` e restrição de negócio que verifica o status da mesa vinculada ao atendimento antes da inclusão de um pedido.
+
+## RN-03 — Preço vigente no momento do pedido
+**Regra:** O preço cobrado por um item deve ser o preço do cardápio vigente no momento em que o pedido é realizado.
+
+**Representação no modelo:** `ItemPedido.preco_unitario` armazena uma cópia do preço de `ItemCardapio.preco` no instante da inclusão. Alterações futuras no cardápio não modificam o valor histórico já registrado.
+
+## Mapeamento resumido
+
+| Regra | Elemento do modelo | Como atende |
+|---|---|---|
+| RN-01 | `Pedido.valor_total` (derivado) e `ItemPedido` | Soma de quantidade × preço unitário |
+| RN-02 | `Mesa.status` e restrição de negócio | Bloqueia pedido se a mesa não estiver ocupada |
+| RN-03 | `ItemPedido.preco_unitario` | Preserva o preço vigente no momento do pedido |
 
